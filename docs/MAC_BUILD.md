@@ -71,4 +71,3 @@ chmod +x build_mac.sh
 
 ## 다른 프로젝트에도 적용
 
-이 준비 패턴(플랫폼 인지 spec + build_mac.sh + icns + requirements + 이 문서)은 RawBaker·SnapStamp·E-sprite 등 Python/PyQt 프로젝트에 동일 적용 가능. vault `wiki/guidelines/cross-platform-prep.md` 참조.

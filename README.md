@@ -4,9 +4,9 @@
 
 사진을 단일 HTML 갤러리로 보내고, 받은 선택 결과로 원본을 골라 복사하는 데스크톱 앱입니다. 별도 갤러리 서버나 구독료 없이 사용합니다.
 
-**[다운로드](https://github.com/VULCAN-HUB/PickOne/releases/tag/Beta-Ver.0.1.0)** · **[사용 안내](docs/PickOne_사용법.md)**
+**[다운로드](https://github.com/unknown8563/PickOne/releases/tag/Beta-Ver.0.1.0)** · **[사용 안내](docs/PickOne_사용법.md)**
 
-제작: **Unknown** · [홈페이지](https://vulcan-hub.github.io/) · [YouTube](https://www.youtube.com/@unknown8563)
+제작: **Unknown** · [홈페이지](https://unknown8563.github.io/) · [YouTube](https://www.youtube.com/@unknown8563)
 
 ## 기능
 
@@ -39,13 +39,13 @@ JPG / PNG / HEIC / TIFF / WebP / BMP + RAW(CR3·CR2·NEF·ARW·DNG·ORF·RW2·RA
 
 ## 버전 기록
 
-버전별 변경 내용은 [Releases](https://github.com/VULCAN-HUB/PickOne/releases)에 있습니다.
+버전별 변경 내용은 [Releases](https://github.com/unknown8563/PickOne/releases)에 있습니다.
 
 ## 라이선스·공개 정책
 
 GPL-3.0 — [LICENSE](LICENSE). PyQt5에는 GPL이 적용됩니다.
 
-[공개 정책: VULCAN-0.3](https://github.com/VULCAN-HUB/RawBaker/blob/main/PUBLICATION_POLICY.md)
+[공개 정책: VULCAN-0.3](https://github.com/unknown8563/RawBaker/blob/main/PUBLICATION_POLICY.md)
 
 ---
 

@@ -13,7 +13,7 @@ from pickone.preview import generate_previews  # noqa: E402
 from pickone.builder import build_gallery  # noqa: E402
 from pickone.recovery import RecoverySession, parse_json_result, copy_selected  # noqa: E402
 
-REAL = r"C:\Users\princ\Desktop\106CANON (1)"
+REAL = os.environ.get("PICKONE_REAL_DIR", "")  # 실제 CR3 사진 폴더 (개인 경로는 코드에 넣지 않음)
 
 pytestmark = pytest.mark.skipif(not os.path.isdir(REAL), reason="실데이터 폴더 없음")
 

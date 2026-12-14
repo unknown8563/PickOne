@@ -12,6 +12,10 @@ if not getattr(sys, "frozen", False):
         os.environ["QT_PLUGIN_PATH"] = _plug
         os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = os.path.join(_plug, "platforms")
 
+from PyQt5.QtCore import QCoreApplication
+if not getattr(sys, "frozen", False):
+    QCoreApplication.addLibraryPath(_plug)
+
 from PyQt5.QtWidgets import QApplication  # noqa: E402
 
 from pickone.ui.main_window import MainWindow  # noqa: E402
@@ -19,6 +23,8 @@ from pickone.ui.main_window import MainWindow  # noqa: E402
 
 def main():
     app = QApplication(sys.argv)
+    from pickone.ui.theme import load_fonts
+    load_fonts()
     w = MainWindow()
     w.show()
     sys.exit(app.exec_())

@@ -99,9 +99,9 @@ def test_copy_into_named_subfolder(tmp_path):
 def test_copy_name_collision(tmp_path):
     f1 = tmp_path / "a" / "X.jpg"; f1.parent.mkdir(); f1.write_bytes(b"1")
     f2 = tmp_path / "b" / "X.jpg"; f2.parent.mkdir(); f2.write_bytes(b"2")
-    items = [Item(1, "X.jpg", str(f1)), Item(2, "X.jpg", str(f2))]
+    items = [Item(1, "a_X.jpg", str(f1)), Item(2, "b_X.jpg", str(f2))]
     s = RecoverySession()
-    s.add(parse_json_result(json.dumps({"selected": [{"u": 1, "d": "X.jpg"}, {"u": 2, "d": "X.jpg"}]})))
+    s.add(parse_json_result(json.dumps({"selected": [{"u": 1, "d": "a_X.jpg"}, {"u": 2, "d": "b_X.jpg"}]})))
     matched, _ = s.match({i.uid: i for i in items})
     dest = tmp_path / "out"
     report = copy_selected(matched, str(dest))

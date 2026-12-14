@@ -156,6 +156,7 @@ def generate_previews(items: List[Item], thumb_px: int = 600, large_px: int = 14
     total = len(items)
 
     def work(item: Item):
+        item.error = None
         ext = os.path.splitext(item.path)[1].lower()
         if ext in (".heic", ".heif") and not HEIC_OK:
             raise RuntimeError("HEIC 모듈 없음 — JPEG으로 변환 후 사용하세요")

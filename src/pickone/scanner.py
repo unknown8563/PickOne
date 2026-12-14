@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """폴더/파일 재귀 수집 → 한 갤러리로 평탄화 → 표시명 충돌 해소 + uid 부여."""
 import os
+import hashlib
 import unicodedata
 from dataclasses import dataclass, field
 from typing import List, Optional
@@ -19,6 +20,7 @@ class Item:
     path: str
     mtime: float = 0.0
     exif_dt: Optional[str] = None
+    fingerprint: Optional[str] = field(default=None)
     error: Optional[str] = field(default=None)  # 프리뷰 단계에서 실패 사유 기록
 
 
@@ -37,7 +39,7 @@ def _collect_files(paths: List[str]) -> List[str]:
 
 def scan(paths: List[str]) -> List[Item]:
     files = sorted(set(_collect_files(paths)),
-                   key=lambda f: unicodedata.normalize("NFC", os.path.basename(f)).lower())
+                   key=lambda f: (unicodedata.normalize("NFC", os.path.basename(f)).lower(), unicodedata.normalize("NFC", f).lower(), f))
 
     # 1차: 기본 파일명 → 충돌 시 폴더명 접두 → 그래도 충돌 시 _2, _3 …
     counts = {}
@@ -66,3 +68,11 @@ def scan(paths: List[str]) -> List[Item]:
             mtime = 0.0
         items.append(Item(uid=i, display=name, path=f, mtime=mtime))
     return items
+
+
+def file_digest(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as source:
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()

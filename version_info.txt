@@ -1,8 +1,8 @@
 # UTF-8
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(0, 1, 0, 0),
-    prodvers=(0, 1, 0, 0),
+    filevers=(0, 2, 0, 0),
+    prodvers=(0, 2, 0, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -14,13 +14,13 @@ VSVersionInfo(
     StringFileInfo([
       StringTable('040904B0', [
         StringStruct('CompanyName', 'Unknown'),
-        StringStruct('FileDescription', 'PickOne — 서버 0원 사진 셀렉팅 도구'),
-        StringStruct('FileVersion', '0.1.0.0'),
+        StringStruct('FileDescription', 'PickOne — 사진 셀렉 갤러리 제작·원본 회수'),
+        StringStruct('FileVersion', '0.2.0.0'),
         StringStruct('InternalName', 'PickOne'),
         StringStruct('LegalCopyright', '© 2026 Unknown'),
         StringStruct('OriginalFilename', 'PickOne.exe'),
         StringStruct('ProductName', 'PickOne'),
-        StringStruct('ProductVersion', 'BETA Ver-0.1')
+        StringStruct('ProductVersion', 'Beta-Ver.0.2.0')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])

@@ -1,15 +1,12 @@
 # -*- coding: utf-8 -*-
-import os
-
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QFont, QIcon, QPixmap
+from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import (
-    QHBoxLayout, QLabel, QMainWindow, QPushButton, QTabWidget, QVBoxLayout,
-    QWidget,
+    QButtonGroup, QHBoxLayout, QMainWindow, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from .. import APP_NAME, RELEASE_LABEL
-from .theme import QSS, asset_path, show_about
+from .theme import QSS, asset_path, brand_header, show_about
 from .pack_tab import PackTab
 from .recover_tab import RecoverTab
 
@@ -17,70 +14,54 @@ from .recover_tab import RecoverTab
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("{} — {} — Unknown".format(APP_NAME, RELEASE_LABEL))
-        self.resize(860, 700)
+        self.setWindowTitle("{} {}".format(APP_NAME, RELEASE_LABEL))
+        self.setMinimumSize(980, 640)
+        self.resize(1180, 760)
         self.setStyleSheet(QSS)
-        icon = asset_path("pickone_icon.png")
-        if os.path.exists(icon):
-            self.setWindowIcon(QIcon(icon))
+        self.setWindowIcon(QIcon(asset_path("pickone.ico")))
+
+        from .update_panel import UpdateController
+        self.updates = UpdateController(self)
 
         central = QWidget()
         root = QVBoxLayout(central)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        root.addWidget(self._make_header())
+        root.addWidget(brand_header(self, lambda: show_about(self)))
 
-        tabs = QTabWidget()
-        tabs.addTab(PackTab(), "📦 패키징")
-        tabs.addTab(RecoverTab(), "📥 회수")
-        root.addWidget(tabs, stretch=1)
+        tab_bar = QWidget()
+        tab_bar.setObjectName("tabBar")
+        tab_bar.setAttribute(Qt.WA_StyledBackground, True)
+        tabs = QHBoxLayout(tab_bar)
+        tabs.setContentsMargins(14, 0, 14, 0)
+        tabs.setSpacing(4)
+        self.stack = QStackedWidget()
+        self.pack_tab = PackTab()
+        self.recover_tab = RecoverTab()
+        group = QButtonGroup(self)
+        for i, (text, page) in enumerate((("01   갤러리 만들기", self.pack_tab),
+                                          ("02   셀렉 결과 회수", self.recover_tab))):
+            button = QPushButton(text)
+            button.setObjectName("tab")
+            button.setCheckable(True)
+            button.setChecked(i == 0)
+            button.clicked.connect(lambda _=False, n=i: self.stack.setCurrentIndex(n))
+            group.addButton(button)
+            tabs.addWidget(button)
+            self.stack.addWidget(page)
+        tabs.addStretch()
+        root.addWidget(tab_bar)
+        root.addWidget(self.stack, 1)
         self.setCentralWidget(central)
 
-    def _make_header(self) -> QWidget:
-        w = QWidget()
-        w.setFixedHeight(44)
-        w.setStyleSheet("background:#111111; border-bottom:1px solid #222222;")
-        layout = QHBoxLayout(w)
-        layout.setContentsMargins(12, 4, 12, 4)
-
-        logo = asset_path("pickone_icon.png")
-        if os.path.exists(logo):
-            pm = QPixmap(logo).scaled(36, 36, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            lbl = QLabel(); lbl.setPixmap(pm); lbl.setFixedSize(40, 40)
-            layout.addWidget(lbl)
-            layout.addSpacing(6)
-
-        pick_lbl = QLabel("Pick")
-        pick_lbl.setFont(QFont("Rajdhani", 22, QFont.Bold))
-        pick_lbl.setStyleSheet("color:#FFFFFF;")
-        one_lbl = QLabel("One")
-        one_lbl.setFont(QFont("Rajdhani", 22, QFont.Bold))
-        one_lbl.setStyleSheet("color:#D35400;")
-        tagline = QLabel("One Gallery, One Pick | Select & Retrieve")
-        tagline.setStyleSheet("color:#555555; font-size:11px;")
-
-        layout.addWidget(pick_lbl)
-        layout.addWidget(one_lbl)
-        layout.addSpacing(16)
-        layout.addWidget(tagline)
-        layout.addStretch()
-
-        credit_lbl = QLabel("PROJECT 03  ·  Unknown")
-        credit_lbl.setStyleSheet("color:#3A3A3A; font-size:11px; letter-spacing:1px;")
-        layout.addWidget(credit_lbl)
-        layout.addSpacing(8)
-
-        about_btn = QPushButton("?")
-        about_btn.setFixedSize(22, 22)
-        about_btn.setToolTip("About PickOne")
-        about_btn.setStyleSheet("""
-            QPushButton {
-                background:transparent; color:#444444;
-                border:1px solid #333333; border-radius:11px;
-                font-size:12px; font-weight:bold; padding:0;
-            }
-            QPushButton:hover { color:#D35400; border-color:#D35400; }
-        """)
-        about_btn.clicked.connect(lambda: show_about(self))
-        layout.addWidget(about_btn)
-        return w
+    def closeEvent(self, event):
+        from PyQt5.QtWidgets import QMessageBox
+        if self.pack_tab.worker and self.pack_tab.worker.isRunning():
+            QMessageBox.information(self, '작업 진행 중', '갤러리 생성이 끝난 뒤 종료하세요.')
+            event.ignore(); return
+        if self.updates.job and self.updates.job.isRunning():
+            self.updates.cancel()
+            QMessageBox.information(self, '업데이트 작업 정리 중', '요청이 끝나거나 취소된 뒤 다시 종료하세요.')
+            event.ignore(); return
+        self.pack_tab.stop_thumbs()
+        event.accept()

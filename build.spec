@@ -38,8 +38,8 @@ if is_mac:
         bundle_identifier='com.unknown8563.pickone',
         info_plist={
             'CFBundleDisplayName': 'PickOne',
-            'CFBundleShortVersionString': '0.2.0',
-            'CFBundleVersion': '0.2.0.0',
+            'CFBundleShortVersionString': '0.2.1',
+            'CFBundleVersion': '0.2.1.0',
             'NSHighResolutionCapable': True,
             'NSHumanReadableCopyright': '(C) 2026 Unknown',
             'LSApplicationCategoryType': 'public.app-category.photography',

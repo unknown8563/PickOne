@@ -1,4 +1,4 @@
-"""Regenerate every PickOne icon file from icon.svg (photo stack with one picked card, 2026-12-13).
+"""Regenerate every PickOne icon file from icon.svg (option B: one card picked from several, chosen 2026-12-13).
 
 Same pattern as RawBaker assets/convert_icon.py: one vector source, per-size renders.
 Sizes 24 px and below use icon_small.svg (back cards removed so the check stays readable).

@@ -23,7 +23,7 @@ def test_about_layout_and_runtime():
     dlg.resize(390, 430); dlg.show(); _app.processEvents()
     labels = [x.text() for x in dlg.findChildren(QLabel)]
     assert 'Unknown' in labels and '디스코드' not in labels   # 2026-12-10: 프로그램 정보에 Discord 없음
-    assert 'Beta-Ver.0.2.0' in labels
+    assert 'Beta-Ver.0.2.1' in labels
     buttons = {x.text(): x for x in dlg.findChildren(QPushButton)}
     assert not any('Discord' in b for b in buttons)
     for key in ('확인', '글꼴 라이선스'):

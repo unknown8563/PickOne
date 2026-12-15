@@ -1,10 +1,10 @@
 # PickOne
 
-**테스트 중 · Beta-Ver.0.2.0 · 정식 출시 전**
+**테스트 중 · Beta-Ver.0.2.1 · 정식 출시 전**
 
 사진을 단일 HTML 갤러리로 보내고, 받은 선택 결과로 원본을 골라 복사하는 데스크톱 앱입니다. 별도 갤러리 서버나 구독료 없이 사용합니다.
 
-**[다운로드](https://github.com/unknown8563/PickOne/releases/tag/Beta-Ver.0.2.0)** · **[사용 안내](docs/PickOne_사용법.md)**
+**[다운로드](https://github.com/unknown8563/PickOne/releases/tag/Beta-Ver.0.2.1)** · **[사용 안내](docs/PickOne_사용법.md)**
 
 제작: **Unknown** · [홈페이지](https://unknown8563.github.io/) · [YouTube](https://www.youtube.com/@unknown8563)
 
@@ -41,6 +41,11 @@ JPG / PNG / HEIC / TIFF / WebP / BMP + RAW(CR3·CR2·NEF·ARW·DNG·ORF·RW2·RA
 영상 제외(사진만).
 
 ## 버전 기록
+
+### Beta-Ver.0.2.1 · 2026-12-15
+
+- 수정: 프로그램 아이콘이 정한 디자인(여러 장 중 한 장을 고른 모습)과 다르게 들어가 있던 문제. 실행 파일·창·정보 화면 아이콘을 바로잡았습니다.
+- 그 밖의 기능 변경은 없습니다. Beta-Ver.0.2.0에서는 앱 안의 업데이트 확인으로 이 버전을 받을 수 있습니다.
 
 ### Beta-Ver.0.2.0 · 2026-12-14
 
